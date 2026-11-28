@@ -72,6 +72,10 @@ public class Brightspace {
                             return ldt.atZone(ZoneId.systemDefault()).toOffsetDateTime();
                         } else if(temporal instanceof java.time.LocalDate d) {
                             return d.atTime(23, 59).atZone(ZoneId.systemDefault()).toOffsetDateTime();
+                        } else if(temporal instanceof java.time.ZonedDateTime zd) {
+                            return zd.withZoneSameInstant(ZoneId.systemDefault()).toOffsetDateTime();
+                        } else if(temporal instanceof java.time.OffsetDateTime ot) {
+                            return ot;
                         }
                             return null;
                     }).orElse(null);
