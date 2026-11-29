@@ -140,6 +140,10 @@ ROADMAP:
   
   [X] Filtered out assignments
 
+  Video:
+
+  https://youtu.be/ecUJNYCQ6lU
+
 
 
   
