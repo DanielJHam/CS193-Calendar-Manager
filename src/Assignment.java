@@ -9,6 +9,7 @@ public class Assignment {
         if(name.contains("Due")) {
             this.name = name.substring(0, name.length() - 3);
         }
+        createID();
     }
 
     public Assignment(String name, OffsetDateTime dueDate) {
@@ -17,6 +18,7 @@ public class Assignment {
         if(name.contains("Due")) {
             this.name = name.substring(0, name.length() - 3);
         }
+        createID();
     }
 
     public Assignment(String name) {
