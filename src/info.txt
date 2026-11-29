@@ -1,4 +1,3 @@
 Edstem_API_KEY:
 BrightSpace_Calendar_Token:
-MYLab_USER:
-MYLab_PASS:
+MYLab_HTML_File_Path:
