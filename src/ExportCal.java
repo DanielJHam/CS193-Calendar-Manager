@@ -33,7 +33,10 @@ public class ExportCal {
                     END:VALARM
                     END:VEVENT
                     """.formatted(assignment.getID(), dtStamp,
-                    assignment.getDueDate(), assignment.getDueDate(), adjustText(assignment.getName()), "Assignment"));
+                    assignment.getDueDate().withOffsetSameInstant(ZoneOffset.UTC).format(ICS_FORMAT),
+                    assignment.getDueDate().withOffsetSameInstant(ZoneOffset.UTC).format(ICS_FORMAT),
+                    adjustText(assignment.getName()), "Assignment"));
+
         }
         icsString.append("END:VCALENDAR\n");
         try {

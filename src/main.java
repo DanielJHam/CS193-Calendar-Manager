@@ -15,9 +15,7 @@
             brightspace.automate();
             assignments.addAll(brightspace.getAssignments());
 
-            //This line is because assignments that have not been submitted even when done were going through
-            //An example would be HW11, where edstem does not show Submitted, just Closed and DueDate
-            assignments.removeIf(a -> a.getDueDate().isBefore((OffsetDateTime.now())));
+            ArrayList<Assignment> oneSource = new ArrayList<>();
             int input;
             boolean running = true;
             //Allows user to just get one Calendar or Just see it in the Terminal
@@ -45,17 +43,20 @@
                                         continue;
                                     }
                                     case 1 -> {
-                                        for(Assignment a : brightspace.getAssignments()) {
+                                        oneSource = brightspace.getAssignments();
+                                        for(Assignment a : oneSource) {
                                             IO.println(a.toString());
                                         }
                                     }
                                     case 2 -> {
-                                        for(Assignment a : edstem.getAssignments()) {
+                                        oneSource = edstem.getAssignments();
+                                        for(Assignment a : oneSource) {
                                             IO.println(a.toString());
                                         }
                                     }
                                     case 3 -> {
-                                        for(Assignment a : myLab.getAssignments()) {
+                                        oneSource = myLab.getAssignments();
+                                        for(Assignment a : oneSource) {
                                             IO.println(a.toString());
                                         }
                                     }
@@ -66,6 +67,7 @@
                         }
                         case 3 -> {
                             ExportCal.export(assignments);
+                            running = false;
                         }
                         case 4 -> {
                             int input2;
@@ -86,6 +88,7 @@
                                         ExportCal.export(myLab.getAssignments());
                                     }
                                 }
+                                running = false;
                             } catch(NumberFormatException n) {
                                 IO.println("Not a valid Response, Back to Main Menu");
                             }
