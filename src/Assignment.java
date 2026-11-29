@@ -2,12 +2,21 @@ import java.time.OffsetDateTime;
 public class Assignment {
     private String name;
     private OffsetDateTime dueDate;
-    private boolean added;
 
-    public Assignment( String name, String dueDate){
+    public Assignment(String name, String dueDate){
         this.name = name;
         this.dueDate = OffsetDateTime.parse(dueDate);
-        added = false;
+        if(name.contains("Due")) {
+            this.name = name.substring(0, name.length() - 3);
+        }
+    }
+
+    public Assignment(String name, OffsetDateTime dueDate) {
+        this.name = name;
+        this.dueDate = dueDate;
+        if(name.contains("Due")) {
+            this.name = name.substring(0, name.length() - 3);
+        }
     }
 
     public Assignment(String name) {
@@ -20,6 +29,20 @@ public class Assignment {
 
     public OffsetDateTime getDueDate(){
         return dueDate;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if(o instanceof Assignment a){
+            return a.name.equals(name) && a.dueDate.equals(dueDate);
+        }
+        return false;
+    }
+
+    @Override
+    public String toString() {
+        String output = "Assignment: " + name + " Due: " + dueDate.toString();
+        return output;
     }
 
 }
