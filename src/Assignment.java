@@ -52,7 +52,7 @@ public class Assignment {
 
     @Override
     public String toString() {
-        String output = "Assignment: " + name + " Due: " + dueDate.toString();
+        String output = "Assignment: " + name + " Due: " + dueDate.toLocalDateTime().toString();
         return output;
     }
 
