@@ -36,6 +36,7 @@ public class ExportCal {
                     assignment.getDueDate().withOffsetSameInstant(ZoneOffset.UTC).format(ICS_FORMAT),
                     assignment.getDueDate().withOffsetSameInstant(ZoneOffset.UTC).format(ICS_FORMAT),
                     adjustText(assignment.getName()), "Assignment"));
+
         }
         icsString.append("END:VCALENDAR\n");
         try {
