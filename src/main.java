@@ -20,10 +20,11 @@
             assignments.removeIf(a -> a.getDueDate().isBefore((OffsetDateTime.now())));
             int input;
             boolean running = true;
+            //Allows user to just get one Calendar or Just see it in the Terminal
             while(running) {
                 try {
                     input = Integer.parseInt(IO.readln("0 - exit \n1 - Print Assignments\n2 - Print From One Source" +
-                            "\n3 - Export Assignments\n4 - Export From One Source"));
+                            "\n3 - Export Assignments\n4 - Export From One Source\n"));
                     switch(input) {
                         case 0 -> {
                             IO.println("Thank you for using this!");
@@ -38,7 +39,7 @@
                             int input2;
                             try {
                                 input2 = Integer.parseInt(IO.readln("0 - Go Back\n1 - BrightSpace\n" +
-                                        "2 - Edstem\n3 - MyLab"));
+                                        "2 - Edstem\n3 - MyLab\n"));
                                 switch(input2){
                                     case 0 -> {
                                         continue;
@@ -70,7 +71,7 @@
                             int input2;
                             try {
                                 input2 = Integer.parseInt(IO.readln("0 - Go Back\n1 - BrightSpace\n" +
-                                        "2 - Edstem\n3 - MyLab"));
+                                        "2 - Edstem\n3 - MyLab\n"));
                                 switch(input2){
                                     case 0 -> {
                                         continue;
