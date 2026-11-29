@@ -125,12 +125,19 @@ How To:
   Then after if you exported something, you can take that ics file and export it to a calender if it supports it.
 
 ROADMAP:
-  [X] Take data from Edstem
+
+  [X] Take data from Edstem 
+  
   [X] Take data from Brightspace
+  
   [X] Take data from MyLab
+  
   [ ] Import it to Calendar
+  
   [X] Export as importable File
+  
   [ ] Finished Percentages
+  
   [X] Filtered out assignments
 
 
