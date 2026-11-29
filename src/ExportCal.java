@@ -23,8 +23,8 @@ public class ExportCal {
                     BEGIN:VEVENT
                     UID:%s
                     DTSTAMP:%s
-                    DTSTART;VALUE=DATE:%s
-                    DTEND;VALUE=DATE:%s
+                    DTSTART:%s
+                    DTEND:%s
                     SUMMARY:%s
                     BEGIN:VALARM
                     ACTION:DISPLAY
