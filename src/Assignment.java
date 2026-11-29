@@ -1,4 +1,6 @@
 import java.time.OffsetDateTime;
+import java.time.ZoneId;
+
 public class Assignment {
     private String name;
     private OffsetDateTime dueDate;
@@ -52,7 +54,7 @@ public class Assignment {
 
     @Override
     public String toString() {
-        String output = "Assignment: " + name + " Due: " + dueDate.toLocalDateTime().toString();
+        String output = "Assignment: " + name + " Due: " + dueDate.atZoneSameInstant(ZoneId.systemDefault()).toString();
         return output;
     }
 
