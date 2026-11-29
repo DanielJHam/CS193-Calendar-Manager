@@ -2,7 +2,7 @@ import java.time.OffsetDateTime;
 public class Assignment {
     private String name;
     private OffsetDateTime dueDate;
-
+    private String id;
     public Assignment(String name, String dueDate){
         this.name = name;
         this.dueDate = OffsetDateTime.parse(dueDate);
@@ -29,6 +29,15 @@ public class Assignment {
 
     public OffsetDateTime getDueDate(){
         return dueDate;
+    }
+
+    public String getID() {
+        return id;
+    }
+
+    private void createID() {
+        id = name.replace(' ', '-').replace(',','.') + dueDate.toString();
+        id = id.toLowerCase();
     }
 
     @Override
