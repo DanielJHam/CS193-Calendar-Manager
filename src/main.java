@@ -5,7 +5,7 @@
             ArrayList<Assignment> assignments = new ArrayList<>();
             String[] information = ReaderWriter.readInfo();
             Edstem edstem = new Edstem(information[0]);
-            //put these two in seperate because the other 2 places isn't guaranteed a JSON or put directly into the calendar
+            //put these two in seperate methods because the other 2 places isn't guaranteed a JSON or put directly into the calendar
             edstem.automate();
             assignments.addAll(edstem.getAssignments());
             MyLab myLab = new MyLab(information[2]);
@@ -60,6 +60,9 @@
                                             IO.println(a.toString());
                                         }
                                     }
+                                    default -> {
+                                        IO.println("Not a valid Number, Back to Main Menu");
+                                    }
                                 }
                             } catch(NumberFormatException n) {
                                 IO.println("Not a valid Response, Back to Main Menu");
@@ -87,11 +90,17 @@
                                     case 3 -> {
                                         ExportCal.export(myLab.getAssignments());
                                     }
+                                    default -> {
+                                        IO.println("Not a Valid number, Back to the Main Menu");
+                                    }
                                 }
                                 running = false;
                             } catch(NumberFormatException n) {
                                 IO.println("Not a valid Response, Back to Main Menu");
                             }
+                        }
+                        default -> {
+                            IO.println("Not a Valid Response Try Again");
                         }
                     }
                 } catch (NumberFormatException n){
