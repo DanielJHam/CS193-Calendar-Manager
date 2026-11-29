@@ -14,7 +14,6 @@
             Brightspace brightspace = new Brightspace(information[1]);
             brightspace.automate();
             assignments.addAll(brightspace.getAssignments());
-
             ArrayList<Assignment> oneSource = new ArrayList<>();
             int input;
             boolean running = true;

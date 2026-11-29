@@ -48,6 +48,7 @@ public class Brightspace {
         }
     }
 
+    //converted to Calendar because felt like it was easier than parsing through strings
     public Calendar makeCal(String ical) {
         try {
             CalendarBuilder builder = new CalendarBuilder();
@@ -60,10 +61,11 @@ public class Brightspace {
         return null;
     }
 
+
     public void getEvents(Calendar calendar) {
         for (VEvent event : calendar.<VEvent>getComponents(Component.VEVENT)) {
             String name = event.getSummary().map(Summary::getValue).orElse(null);
-
+            //All the ifs because Time didn't have one format and could have multiple.
             OffsetDateTime dueDate = event.getDateTimeStart().map(DtStart::getDate)
                     .map(temporal -> {
                         if (temporal instanceof  Instant i) {
@@ -79,6 +81,7 @@ public class Brightspace {
                         }
                             return null;
                     }).orElse(null);
+            //Filter for here
             if(dueDate != null &&dueDate.isAfter(OffsetDateTime.now())) {
                 assignments.add(new Assignment(name, dueDate));
             }

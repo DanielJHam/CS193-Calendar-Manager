@@ -8,6 +8,7 @@ public class Assignment {
     public Assignment(String name, String dueDate){
         this.name = name;
         this.dueDate = OffsetDateTime.parse(dueDate);
+        //This line for both constructors is for Brightspace, as they had the word Due in the title
         if(name.contains("Due")) {
             this.name = name.substring(0, name.length() - 3);
         }
@@ -39,6 +40,7 @@ public class Assignment {
         return id;
     }
 
+    //this is for importing as this will cause it to update instead of Adding a duplicate
     private void createID() {
         id = name.replace(' ', '-').replace(',','.') + dueDate.toString();
         id = id.toLowerCase();

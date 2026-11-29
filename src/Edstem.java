@@ -78,6 +78,7 @@ public class Edstem {
         }
     }
 
+    //Made it into a JSON because I didn't want to parse through String
     public void getLessons(String courseData) {
             try {
                 Object o = JSONValue.parse(courseData);
@@ -88,6 +89,7 @@ public class Edstem {
                     //IO.println(lessonData.keySet());
                     String submitted = (String) lessonData.get("submitted_at");
                     String status = (String) lessonData.get("status");
+                    //These checks were used because I didn't want to increase the number of imports
                     if(submitted == null && !(status.equals("closed"))) {
                         String title = (String) lessonData.get("title");
                         String date = (String) lessonData.get("due_at");

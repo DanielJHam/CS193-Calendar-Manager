@@ -23,6 +23,7 @@ public class MyLab {
         assignments = new ArrayList<>();
     }
 
+    //Using HTML related objects, because it was more appealing than going through a String
     public void grabAssignments() {
         try {
             Document doc = Jsoup.parse(new File(HTMLPath), "UTF-8");
@@ -47,7 +48,7 @@ public class MyLab {
                     OffsetDateTime dueDate = ldt.atZone(ZoneId.systemDefault()).toOffsetDateTime();
 
                     if (dueDate.isAfter(OffsetDateTime.now())) {
-                       assignments.add(new Assignment(title, dueDate));
+                       this.assignments.add(new Assignment(title, dueDate));
                     }
                 } catch (RuntimeException e) {
                     ReaderWriter.writeError("MyLab Ran too Long");
@@ -60,6 +61,6 @@ public class MyLab {
     }
 
     public ArrayList<Assignment> getAssignments() {
-        return assignments;
+        return this.assignments;
     }
 }
