@@ -3,6 +3,7 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
@@ -103,6 +104,9 @@ public class Edstem {
     }
 
     public ArrayList<Assignment> getAssignments() {
+        //This line is because assignments that have not been submitted even when done were going through
+        //An example would be HW11, where edstem does not show Submitted, just Closed and DueDate
+        assignments.removeIf(a -> a.getDueDate().isBefore((OffsetDateTime.now())));
         return assignments;
     }
 
